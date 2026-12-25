@@ -68,6 +68,8 @@ empirical and full pre/post metrics are included in [results/pilot.json](results
 These observations do not establish statistical significance, generalization
 to real time series, or superiority over tuned conformal variants.
 
+Dataset mirror: [Forecast Uncertainty Synthetic Pilot v1](https://huggingface.co/datasets/hzjanuary/forecast-uncertainty-synthetic), containing the original chronological synthetic partitions and data provenance.
+
 ## Optional pretrained model research
 
 [notebooks/colab_forecasters.ipynb](notebooks/colab_forecasters.ipynb) describes
