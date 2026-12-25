@@ -1,0 +1,11 @@
+{
+  "seeds": [17, 31, 53, 79, 101],
+  "conditions": ["stationary", "variance_jump", "level_jump", "drift_and_outliers"],
+  "length": 480,
+  "train_end": 120,
+  "test_start": 200,
+  "shift_at": 280,
+  "window": 40,
+  "lag": 12,
+  "alpha": 0.1
+}
