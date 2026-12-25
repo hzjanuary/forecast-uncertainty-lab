@@ -1,0 +1,659 @@
+{
+  "status": "complete",
+  "experiment": "chronos2_capped_synthetic_v1",
+  "config": {
+    "seed": 17,
+    "condition": "variance_jump",
+    "length": 112,
+    "train_end": 72,
+    "test_start": 88,
+    "shift_at": 96,
+    "window": 16,
+    "lag": 12,
+    "alpha": 0.2
+  },
+  "model": "amazon/chronos-2",
+  "model_revision": "0f8a440441931157957e2be1a9bce66627d99c76",
+  "source_revision": "0267928ccbaa3a8fdc4da10fd93a3e590cff3b3e",
+  "data_sha256": "caeb414363db21e9d83544f99cc2f79478ceed8a31eeddc47cf956aedf706a8f",
+  "packages": {
+    "chronos-forecasting": "2.2.2",
+    "torch": "2.14.1+cu130",
+    "huggingface-hub": "0.36.2",
+    "transformers": "4.57.6",
+    "numpy": "2.4.6"
+  },
+  "python": "3.13.18",
+  "hardware": {
+    "gpu": "Tesla T4",
+    "cuda_version": "13.0",
+    "model_dtype": "float32",
+    "total_memory_bytes": 15637086208
+  },
+  "timings_seconds": {
+    "download_includes_cache_lookup": 7.086167485000004,
+    "model_load": 0.5117401950000158,
+    "inference_wall": 13.073359747000012,
+    "first_origin": 8.397395197999998,
+    "subsequent_origin_median": 0.09551831099997798,
+    "origin_latencies": [
+      8.397395197999998,
+      0.09928633399999853,
+      0.10098620300001926,
+      0.09551831099997798,
+      0.1297990200000072,
+      0.155327007999972,
+      0.27131377400002066,
+      0.25381716499998674,
+      0.2618331289999958,
+      0.5040163630000052,
+      0.14046577400000615,
+      0.15061719799999196,
+      0.12409877199999642,
+      0.09681725199999391,
+      0.09250565699997537,
+      0.08182672200001662,
+      0.08068985999997835,
+      0.09294206300000951,
+      0.08948398699999416,
+      0.10226480899999046,
+      0.10933374799998319,
+      0.11261936900001501,
+      0.11779549799999245,
+      0.09331512099998918,
+      0.16000521200001572,
+      0.2834537130000001,
+      0.07787405600001307,
+      0.05242696899998123,
+      0.05601517200000217,
+      0.048561641999981475,
+      0.09975955100000533,
+      0.0854027780000024,
+      0.06051404899997692,
+      0.04870799100001477,
+      0.05582758599999238,
+      0.05592028999998888,
+      0.0497748659999786,
+      0.060247822999997425,
+      0.056858472000016036,
+      0.05544976100000554
+    ]
+  },
+  "cuda_memory_bytes": {
+    "peak_during_model_load": 478150656,
+    "resident_after_model_load": 477917696,
+    "peak_allocated_during_forecasts_includes_model": 486812160,
+    "peak_reserved_during_forecasts": 503316480
+  },
+  "chronos2": {
+    "fixed_empirical": {
+      "overall": {
+        "n": 24,
+        "coverage": 0.25,
+        "coverage_error": 0.55,
+        "mean_width": 0.8782241915889912,
+        "interval_score": 15.110115111257286,
+        "mae": 1.8009188345743825,
+        "mase": 2.422382825102008
+      },
+      "pre_shift": {
+        "n": 8,
+        "coverage": 0.375,
+        "coverage_error": 0.42500000000000004,
+        "mean_width": 0.8782241915889912,
+        "interval_score": 6.756389180209962,
+        "mae": 0.93025251301736,
+        "mase": 1.2512655580470928
+      },
+      "post_shift": {
+        "n": 16,
+        "coverage": 0.1875,
+        "coverage_error": 0.6125,
+        "mean_width": 0.8782241915889912,
+        "interval_score": 19.286978076780944,
+        "mae": 2.236251995352894,
+        "mase": 3.007941458629466
+      }
+    },
+    "fixed_conformal": {
+      "overall": {
+        "n": 24,
+        "coverage": 0.375,
+        "coverage_error": 0.42500000000000004,
+        "mean_width": 1.6893943316594715,
+        "interval_score": 13.048557043147575,
+        "mae": 1.8009188345743825,
+        "mase": 2.422382825102008
+      },
+      "pre_shift": {
+        "n": 8,
+        "coverage": 0.5,
+        "coverage_error": 0.30000000000000004,
+        "mean_width": 1.6893943316594715,
+        "interval_score": 5.183626415518257,
+        "mae": 0.93025251301736,
+        "mase": 1.2512655580470928
+      },
+      "post_shift": {
+        "n": 16,
+        "coverage": 0.3125,
+        "coverage_error": 0.48750000000000004,
+        "mean_width": 1.6893943316594715,
+        "interval_score": 16.981022356962235,
+        "mae": 2.236251995352894,
+        "mase": 3.007941458629466
+      }
+    },
+    "rolling_conformal": {
+      "overall": {
+        "n": 24,
+        "coverage": 0.625,
+        "coverage_error": 0.17500000000000004,
+        "mean_width": 4.2889767341635725,
+        "interval_score": 8.928350870383232,
+        "mae": 1.8009188345743825,
+        "mase": 2.422382825102008
+      },
+      "pre_shift": {
+        "n": 8,
+        "coverage": 0.625,
+        "coverage_error": 0.17500000000000004,
+        "mean_width": 2.4612752891191247,
+        "interval_score": 4.34267225099672,
+        "mae": 0.93025251301736,
+        "mase": 1.2512655580470928
+      },
+      "post_shift": {
+        "n": 16,
+        "coverage": 0.625,
+        "coverage_error": 0.17500000000000004,
+        "mean_width": 5.202827456685796,
+        "interval_score": 11.221190180076484,
+        "mae": 2.236251995352894,
+        "mase": 3.007941458629466
+      }
+    },
+    "native_quantile": {
+      "overall": {
+        "n": 24,
+        "coverage": 0.5416666666666666,
+        "coverage_error": 0.2583333333333334,
+        "mean_width": 3.7076440254847207,
+        "interval_score": 9.702911574196392,
+        "mae": 1.8009188345743825,
+        "mase": 2.422382825102008
+      },
+      "pre_shift": {
+        "n": 8,
+        "coverage": 0.5,
+        "coverage_error": 0.30000000000000004,
+        "mean_width": 1.6683869361877441,
+        "interval_score": 5.215846803998676,
+        "mae": 0.93025251301736,
+        "mase": 1.2512655580470928
+      },
+      "post_shift": {
+        "n": 16,
+        "coverage": 0.5625,
+        "coverage_error": 0.23750000000000004,
+        "mean_width": 4.727272570133209,
+        "interval_score": 11.946443959295248,
+        "mae": 2.236251995352894,
+        "mase": 3.007941458629466
+      }
+    }
+  },
+  "seasonal_naive": {
+    "fixed_empirical": {
+      "overall": {
+        "n": 24,
+        "coverage": 0.125,
+        "coverage_error": 0.675,
+        "mean_width": 1.5145353179773764,
+        "interval_score": 16.126269796780672,
+        "mae": 2.1913222301719277,
+        "mase": 2.9475072572536103
+      },
+      "pre_shift": {
+        "n": 8,
+        "coverage": 0.25,
+        "coverage_error": 0.55,
+        "mean_width": 1.5145353179773762,
+        "interval_score": 5.321912781788273,
+        "mae": 1.0665180507308334,
+        "mase": 1.4345538283862826
+      },
+      "post_shift": {
+        "n": 16,
+        "coverage": 0.0625,
+        "coverage_error": 0.7375,
+        "mean_width": 1.5145353179773764,
+        "interval_score": 21.528448304276868,
+        "mae": 2.753724319892475,
+        "mase": 3.7039839716872742
+      }
+    },
+    "fixed_conformal": {
+      "overall": {
+        "n": 24,
+        "coverage": 0.16666666666666666,
+        "coverage_error": 0.6333333333333334,
+        "mean_width": 1.8169015110950255,
+        "interval_score": 15.124849365168181,
+        "mae": 2.1913222301719277,
+        "mase": 2.9475072572536103
+      },
+      "pre_shift": {
+        "n": 8,
+        "coverage": 0.375,
+        "coverage_error": 0.42500000000000004,
+        "mean_width": 1.8169015110950253,
+        "interval_score": 4.547602161193469,
+        "mae": 1.0665180507308334,
+        "mase": 1.4345538283862826
+      },
+      "post_shift": {
+        "n": 16,
+        "coverage": 0.0625,
+        "coverage_error": 0.7375,
+        "mean_width": 1.8169015110950255,
+        "interval_score": 20.41347296715554,
+        "mae": 2.753724319892475,
+        "mase": 3.7039839716872742
+      }
+    },
+    "rolling_conformal": {
+      "overall": {
+        "n": 24,
+        "coverage": 0.5833333333333334,
+        "coverage_error": 0.21666666666666667,
+        "mean_width": 4.897502587271297,
+        "interval_score": 9.386683531648321,
+        "mae": 2.1913222301719277,
+        "mase": 2.9475072572536103
+      },
+      "pre_shift": {
+        "n": 8,
+        "coverage": 0.625,
+        "coverage_error": 0.17500000000000004,
+        "mean_width": 2.342689008859213,
+        "interval_score": 3.8441149946626147,
+        "mae": 1.0665180507308334,
+        "mase": 1.4345538283862826
+      },
+      "post_shift": {
+        "n": 16,
+        "coverage": 0.5625,
+        "coverage_error": 0.23750000000000004,
+        "mean_width": 6.17490937647734,
+        "interval_score": 12.157967800141176,
+        "mae": 2.753724319892475,
+        "mase": 3.7039839716872742
+      }
+    }
+  },
+  "rows": [
+    {
+      "origin": 72,
+      "split": "calibration",
+      "actual": 20.311638595473035,
+      "chronos_q10": 19.548330307006836,
+      "chronos_q50": 20.216060638427734,
+      "chronos_q90": 20.93206214904785,
+      "seasonal_naive": 20.149315901841078
+    },
+    {
+      "origin": 73,
+      "split": "calibration",
+      "actual": 22.10063017671168,
+      "chronos_q10": 21.4046573638916,
+      "chronos_q50": 22.024784088134766,
+      "chronos_q90": 22.680126190185547,
+      "seasonal_naive": 22.41435293471479
+    },
+    {
+      "origin": 74,
+      "split": "calibration",
+      "actual": 24.31088271178229,
+      "chronos_q10": 22.43655776977539,
+      "chronos_q50": 23.037633895874023,
+      "chronos_q90": 23.612661361694336,
+      "seasonal_naive": 23.553615052793603
+    },
+    {
+      "origin": 75,
+      "split": "calibration",
+      "actual": 22.844062791384196,
+      "chronos_q10": 22.505552291870117,
+      "chronos_q50": 23.220857620239258,
+      "chronos_q90": 23.969066619873047,
+      "seasonal_naive": 22.473822961486697
+    },
+    {
+      "origin": 76,
+      "split": "calibration",
+      "actual": 23.261382270199853,
+      "chronos_q10": 21.749950408935547,
+      "chronos_q50": 22.416685104370117,
+      "chronos_q90": 23.116802215576172,
+      "seasonal_naive": 22.35293151465234
+    },
+    {
+      "origin": 77,
+      "split": "calibration",
+      "actual": 21.244775038730303,
+      "chronos_q10": 20.376325607299805,
+      "chronos_q50": 21.10906219482422,
+      "chronos_q90": 21.885847091674805,
+      "seasonal_naive": 21.225055121867534
+    },
+    {
+      "origin": 78,
+      "split": "calibration",
+      "actual": 19.30865011481905,
+      "chronos_q10": 18.773359298706055,
+      "chronos_q50": 19.612415313720703,
+      "chronos_q90": 20.445791244506836,
+      "seasonal_naive": 19.600228412278774
+    },
+    {
+      "origin": 79,
+      "split": "calibration",
+      "actual": 17.502261729278747,
+      "chronos_q10": 17.08977699279785,
+      "chronos_q50": 17.941373825073242,
+      "chronos_q90": 18.788644790649414,
+      "seasonal_naive": 17.50926644377979
+    },
+    {
+      "origin": 80,
+      "split": "calibration",
+      "actual": 17.01585145600368,
+      "chronos_q10": 16.058250427246094,
+      "chronos_q50": 16.943235397338867,
+      "chronos_q90": 17.8078670501709,
+      "seasonal_naive": 16.673604856241862
+    },
+    {
+      "origin": 81,
+      "split": "calibration",
+      "actual": 15.265550171472457,
+      "chronos_q10": 15.972436904907227,
+      "chronos_q50": 16.85624885559082,
+      "chronos_q90": 17.671611785888672,
+      "seasonal_naive": 17.14297683912913
+    },
+    {
+      "origin": 82,
+      "split": "calibration",
+      "actual": 17.04436688167216,
+      "chronos_q10": 16.019128799438477,
+      "chronos_q50": 17.083377838134766,
+      "chronos_q90": 18.081451416015625,
+      "seasonal_naive": 16.875106318035197
+    },
+    {
+      "origin": 83,
+      "split": "calibration",
+      "actual": 18.49756751461809,
+      "chronos_q10": 17.501651763916016,
+      "chronos_q50": 18.35616111755371,
+      "chronos_q90": 19.272428512573242,
+      "seasonal_naive": 18.03252001661916
+    },
+    {
+      "origin": 84,
+      "split": "calibration",
+      "actual": 20.591478021344418,
+      "chronos_q10": 19.532245635986328,
+      "chronos_q50": 20.216135025024414,
+      "chronos_q90": 20.98046875,
+      "seasonal_naive": 20.311638595473035
+    },
+    {
+      "origin": 85,
+      "split": "calibration",
+      "actual": 22.34539313068499,
+      "chronos_q10": 21.405797958374023,
+      "chronos_q50": 22.079204559326172,
+      "chronos_q90": 22.830612182617188,
+      "seasonal_naive": 22.10063017671168
+    },
+    {
+      "origin": 86,
+      "split": "calibration",
+      "actual": 22.97750974143674,
+      "chronos_q10": 22.463382720947266,
+      "chronos_q50": 23.155675888061523,
+      "chronos_q90": 23.860504150390625,
+      "seasonal_naive": 24.31088271178229
+    },
+    {
+      "origin": 87,
+      "split": "calibration",
+      "actual": 23.246360752205412,
+      "chronos_q10": 22.542287826538086,
+      "chronos_q50": 23.19879913330078,
+      "chronos_q90": 23.84405517578125,
+      "seasonal_naive": 22.844062791384196
+    },
+    {
+      "origin": 88,
+      "split": "test",
+      "actual": 22.681631673679142,
+      "chronos_q10": 21.966209411621094,
+      "chronos_q50": 22.57889175415039,
+      "chronos_q90": 23.22795295715332,
+      "seasonal_naive": 23.261382270199853
+    },
+    {
+      "origin": 89,
+      "split": "test",
+      "actual": 22.435380045785113,
+      "chronos_q10": 20.377614974975586,
+      "chronos_q50": 20.956806182861328,
+      "chronos_q90": 21.565977096557617,
+      "seasonal_naive": 21.244775038730303
+    },
+    {
+      "origin": 90,
+      "split": "test",
+      "actual": 18.35533780103907,
+      "chronos_q10": 18.681705474853516,
+      "chronos_q50": 19.528230667114258,
+      "chronos_q90": 20.342662811279297,
+      "seasonal_naive": 19.30865011481905
+    },
+    {
+      "origin": 91,
+      "split": "test",
+      "actual": 17.865147613623858,
+      "chronos_q10": 16.87737274169922,
+      "chronos_q50": 17.752452850341797,
+      "chronos_q90": 18.598594665527344,
+      "seasonal_naive": 17.502261729278747
+    },
+    {
+      "origin": 92,
+      "split": "test",
+      "actual": 18.340184722419604,
+      "chronos_q10": 15.881261825561523,
+      "chronos_q50": 16.76066017150879,
+      "chronos_q90": 17.604955673217773,
+      "seasonal_naive": 17.01585145600368
+    },
+    {
+      "origin": 93,
+      "split": "test",
+      "actual": 16.414522337847828,
+      "chronos_q10": 15.770803451538086,
+      "chronos_q50": 16.74301528930664,
+      "chronos_q90": 17.64290428161621,
+      "seasonal_naive": 15.265550171472457
+    },
+    {
+      "origin": 94,
+      "split": "test",
+      "actual": 19.153958425862395,
+      "chronos_q10": 16.160966873168945,
+      "chronos_q50": 17.21077537536621,
+      "chronos_q90": 18.246990203857422,
+      "seasonal_naive": 17.04436688167216
+    },
+    {
+      "origin": 95,
+      "split": "test",
+      "actual": 19.36026114178262,
+      "chronos_q10": 17.77745246887207,
+      "chronos_q50": 18.636343002319336,
+      "chronos_q90": 19.610445022583008,
+      "seasonal_naive": 18.49756751461809
+    },
+    {
+      "origin": 96,
+      "split": "test",
+      "actual": 24.426226128214658,
+      "chronos_q10": 19.629945755004883,
+      "chronos_q50": 20.46825408935547,
+      "chronos_q90": 21.377769470214844,
+      "seasonal_naive": 20.591478021344418
+    },
+    {
+      "origin": 97,
+      "split": "test",
+      "actual": 24.490153606383956,
+      "chronos_q10": 22.546035766601562,
+      "chronos_q50": 24.283252716064453,
+      "chronos_q90": 27.6403865814209,
+      "seasonal_naive": 22.34539313068499
+    },
+    {
+      "origin": 98,
+      "split": "test",
+      "actual": 24.952993523127308,
+      "chronos_q10": 24.27322769165039,
+      "chronos_q50": 25.556612014770508,
+      "chronos_q90": 27.621463775634766,
+      "seasonal_naive": 22.97750974143674
+    },
+    {
+      "origin": 99,
+      "split": "test",
+      "actual": 19.496350177625978,
+      "chronos_q10": 24.355897903442383,
+      "chronos_q50": 25.433475494384766,
+      "chronos_q90": 26.708269119262695,
+      "seasonal_naive": 23.246360752205412
+    },
+    {
+      "origin": 100,
+      "split": "test",
+      "actual": 21.457410372963963,
+      "chronos_q10": 17.58502769470215,
+      "chronos_q50": 21.13052749633789,
+      "chronos_q90": 24.23733139038086,
+      "seasonal_naive": 22.681631673679142
+    },
+    {
+      "origin": 101,
+      "split": "test",
+      "actual": 21.757066590415032,
+      "chronos_q10": 19.26152229309082,
+      "chronos_q50": 20.95649528503418,
+      "chronos_q90": 22.82666778564453,
+      "seasonal_naive": 22.435380045785113
+    },
+    {
+      "origin": 102,
+      "split": "test",
+      "actual": 23.013698352523328,
+      "chronos_q10": 18.2535457611084,
+      "chronos_q50": 20.051687240600586,
+      "chronos_q90": 22.13785743713379,
+      "seasonal_naive": 18.35533780103907
+    },
+    {
+      "origin": 103,
+      "split": "test",
+      "actual": 20.18760534828791,
+      "chronos_q10": 18.223358154296875,
+      "chronos_q50": 21.074237823486328,
+      "chronos_q90": 23.600353240966797,
+      "seasonal_naive": 17.865147613623858
+    },
+    {
+      "origin": 104,
+      "split": "test",
+      "actual": 17.399973670114843,
+      "chronos_q10": 16.60590934753418,
+      "chronos_q50": 19.149635314941406,
+      "chronos_q90": 21.469619750976562,
+      "seasonal_naive": 18.340184722419604
+    },
+    {
+      "origin": 105,
+      "split": "test",
+      "actual": 20.475709469100757,
+      "chronos_q10": 15.309813499450684,
+      "chronos_q50": 17.317237854003906,
+      "chronos_q90": 20.35580825805664,
+      "seasonal_naive": 16.414522337847828
+    },
+    {
+      "origin": 106,
+      "split": "test",
+      "actual": 17.473422074762798,
+      "chronos_q10": 17.350141525268555,
+      "chronos_q50": 19.895586013793945,
+      "chronos_q90": 22.069440841674805,
+      "seasonal_naive": 19.153958425862395
+    },
+    {
+      "origin": 107,
+      "split": "test",
+      "actual": 20.536977839194954,
+      "chronos_q10": 17.606792449951172,
+      "chronos_q50": 19.664121627807617,
+      "chronos_q90": 22.878934860229492,
+      "seasonal_naive": 19.36026114178262
+    },
+    {
+      "origin": 108,
+      "split": "test",
+      "actual": 19.151606874373563,
+      "chronos_q10": 19.504201889038086,
+      "chronos_q50": 22.168498992919922,
+      "chronos_q90": 24.86109733581543,
+      "seasonal_naive": 24.426226128214658
+    },
+    {
+      "origin": 109,
+      "split": "test",
+      "actual": 26.161283222222036,
+      "chronos_q10": 20.871335983276367,
+      "chronos_q50": 22.175376892089844,
+      "chronos_q90": 24.81812286376953,
+      "seasonal_naive": 24.490153606383956
+    },
+    {
+      "origin": 110,
+      "split": "test",
+      "actual": 19.99268866839807,
+      "chronos_q10": 20.94386100769043,
+      "chronos_q50": 24.80126953125,
+      "chronos_q90": 28.828369140625,
+      "seasonal_naive": 24.952993523127308
+    },
+    {
+      "origin": 111,
+      "split": "test",
+      "actual": 23.20287835835476,
+      "chronos_q10": 20.33559226989746,
+      "chronos_q50": 23.286663055419922,
+      "chronos_q90": 26.8610782623291,
+      "seasonal_naive": 19.496350177625978
+    }
+  ],
+  "limitations": "One synthetic series, 24 test origins, 16 post-shift; timing is local synchronized single-origin end-to-end latency; no statistical/generalization or external benchmark claim."
+}
+
