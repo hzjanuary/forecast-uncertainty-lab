@@ -1,9 +1,11 @@
 # Forecast Uncertainty Lab
 
 A small, reproducible study of uncertainty calibration for sequential
-time-series forecasting under distribution shift. All published numbers in
-this initial release come from an original, deterministic synthetic pilot;
-there are no external benchmark or foundation-model results yet.
+time-series forecasting under distribution shift. The repository reports two
+separate synthetic experiments: a CPU seasonal-naive pilot on 20 trajectories
+at 90% nominal coverage, and a measured Chronos-2 T4 pilot on one trajectory
+at 80% nominal coverage. Neither is an external benchmark or a fine-tuning
+experiment.
 
 ## Hypothesis
 
@@ -26,7 +28,7 @@ per-seed metrics and per-scenario aggregate metrics. Python versions/platform
 math may differ in floating-point last bits. GitHub Actions runs the unit
 tests and CLI smoke check.
 
-## Pilot design
+## CPU pilot design (90% target)
 
 - Four scenarios, five fixed seeds each, 480 time steps per series. Each
   series has a seasonal component and Gaussian innovations. After time 280:
@@ -52,7 +54,7 @@ tests and CLI smoke check.
   The “post_shift” slice includes times 280–479 even for the stationary
   control; it is a matched late-period comparison, not a stationary shift.
 
-## Measured result (late/post-shift slice)
+## CPU pilot result (late/post-shift slice)
 
 | Scenario | Frozen conformal coverage | Rolling coverage | Frozen → rolling width | Frozen → rolling interval score |
 |---|---:|---:|---:|---:|
@@ -70,15 +72,35 @@ to real time series, or superiority over tuned conformal variants.
 
 Dataset mirror: [Forecast Uncertainty Synthetic Pilot v1](https://huggingface.co/datasets/hzjanuary/forecast-uncertainty-synthetic), containing the original chronological synthetic partitions and data provenance.
 
-## Optional pretrained model research
+## Measured Chronos-2 T4 pilot (80% target)
 
-[notebooks/colab_forecasters.ipynb](notebooks/colab_forecasters.ipynb) describes
-a small prefix-only comparison using Chronos-2 and TimesFM 2.5, optionally
-with a GPU. This notebook has not been executed here. No GPU performance
-metrics, model results, or weights are included. Install the public official
-packages, pin the resolved model revisions in the output, and run only as
-many origins as the available compute permits. This is not a reproduction
-of an official GIFT-Eval leaderboard.
+The [capped Chronos-2 notebook](notebooks/colab_chronos2_capped.ipynb) was
+run on a Tesla T4 on 2026-12-25. It evaluated a single original synthetic
+variance-jump trajectory (seed 17), with 40 one-step origins: 16 calibration
+and 24 test, of which 16 were post-shift. The model received only each
+origin's historical prefix; calibration uses previously observed residuals.
+The CPU pilot above uses a different cohort and target, so its coverage is
+not directly comparable to this run.
+
+On the 16 post-shift origins, Chronos-2 fixed conformal intervals covered
+5/16 (31.25%), native quantiles covered 9/16 (56.25%), and rolling conformal
+covered 10/16 (62.50%). Rolling improved interval score from 16.981 to 11.221
+relative to fixed conformal while increasing mean width from 1.689 to 5.203.
+It still fell short of 80% coverage. Test MAE was 1.801 for Chronos-2 versus
+2.191 for the seasonal-naive comparator on the same 24 test origins.
+
+The [measured GPU report](results/chronos2-capped-t4.md) includes timing,
+allocator memory, calibration comparisons and limitations; the [archived
+raw JSON](results/chronos2-capped-synthetic-report.json) includes all 40
+predictions, the exact model and source revisions and the run configuration.
+A post-hoc replay of those rows also describes how coverage and interval
+score can disagree across early and late origins. These are descriptive
+results from one synthetic series, not evidence of generalization.
+
+[notebooks/colab_forecasters.ipynb](notebooks/colab_forecasters.ipynb) is a
+separate, unexecuted template for a broader Chronos-2 and TimesFM 2.5
+comparison. TimesFM, external benchmark evaluation and fine-tuning have not
+been run; no model weights are redistributed.
 
 ## Data provenance and scope
 
