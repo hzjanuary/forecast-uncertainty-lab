@@ -16,4 +16,35 @@ The rolling conformal Chronos interval covered 10/16 post-shift observations ver
 
 Measured forecast wall time 13.073 s for 40 origins; first origin 8.397 s; subsequent median 95.5 ms. Synchronized single-origin end-to-end pipeline timing; no throughput claim. Peak CUDA allocated during forecasts 464.3 MiB including model, not device total. No fine-tuning or TimesFM run.
 
+## Post-hoc chronological diagnostic (2026-12-29)
+
+Offline replay of the archived 40 rows only; no new inference, GPU run,
+fit, or choice of alpha/window was made. Fixed conformal uses the original
+16 calibration residuals; rolling uses the preceding 16 observed absolute
+residuals at each origin. The radius is the sorted residual at the
+one-based finite-sample rank `ceil((n+1)*(1-alpha))`, capped at `n`.
+The interval is evaluated before appending the current residual. With
+`alpha=0.2`, mean interval score equals mean width plus 10 times the mean
+distance outside the interval (zero for covered outcomes). Each origin
+has equal weight.
+
+| Method | Origins 96–103 covered | Early width | Early score | Origins 104–111 covered | Late width | Late score |
+|---|---:|---:|---:|---:|---:|---:|
+| Chronos native | 5/8 | 4.003 | 14.982 | 4/8 | 5.452 | 8.910 |
+| Chronos fixed conformal | 4/8 | 1.689 | 14.646 | 1/8 | 1.689 | 19.316 |
+| Chronos rolling conformal | 5/8 | 3.780 | 13.474 | 5/8 | 6.625 | 8.969 |
+| Seasonal naive fixed conformal | 1/8 | 1.817 | 18.756 | 0/8 | 1.817 | 22.071 |
+| Seasonal naive rolling conformal | 4/8 | 4.404 | 13.057 | 5/8 | 7.946 | 11.259 |
+
+The rolling Chronos interval covers one additional late origin relative to
+native quantiles, yet has a slightly worse mean interval score (8.969
+versus 8.910): the width increase outweighs its lower miss penalty.
+Across all 16 post-shift origins, rolling Chronos has the lower score
+(11.221 versus native 11.946). The rolling seasonal-naive comparator
+covers 9/16 with score 12.158, showing that calibration can improve an unchanged naive forecast center
+as well. Point-forecast differences and calibration effects should not
+be conflated. The two chronological
+blocks are descriptive subdivisions of one series, not independent
+replications; the original full-cohort result remains primary.
+
 See [raw JSON report](chronos2-capped-synthetic-report.json) for 40 individual observations and predictions, config, package versions, full summaries, and all latencies. Future evaluation should repeat across the original 20 trajectories and an independently chosen public benchmark before making stronger claims.
