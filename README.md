@@ -20,13 +20,20 @@ Python 3.11+; no third-party dependencies.
 
 ```sh
 python -m unittest discover -s tests -v
-python -m forecast_uncertainty --config configs/pilot.json --output results/pilot.json
+python -m forecast_uncertainty --config configs/pilot.json --output /tmp/pilot.json
+python -m forecast_uncertainty.verify
 ```
 
 The JSON includes configuration, canonical data and config SHA-256 hashes,
 per-seed metrics and per-scenario aggregate metrics. Python versions/platform
 math may differ in floating-point last bits. GitHub Actions runs the unit
-tests and CLI smoke check.
+tests, CLI smoke check and full frozen-report replay. The verifier pins the
+archive bytes, checks case order and identity, compares all per-case and
+aggregate metrics within 1e-12, and requires identical config and generated
+data digests. On another platform, `--permit-data-hash-drift` is an explicit
+diagnostic option for last-bit generator differences; it still verifies the
+archive and metrics and prints whether the data digest matched. CI never
+uses that option.
 
 ## CPU pilot design (90% target)
 
